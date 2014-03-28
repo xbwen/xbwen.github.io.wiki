@@ -18,7 +18,7 @@ KeepAlive可以在客户端实现，也可以在服务器端实现，或者两�
 
 接下来，我们看看如何使用Netty来实现KeepAlive功能。
 
-Netty在io.netty.handler.timeout包中提供了3个Handler类，用于处理链接的超时，分别是：IdleStateHandler，ReadTimeoutHandler，WriteTimeoutHandler。其中，IdleStateHandler是最常用的一个类。我们通过示例代码来看看如何使用它。
+Netty在[io.netty.handler.timeout](https://github.com/netty/netty/tree/master/handler/src/main/java/io/netty/handler/timeout)包中提供了3个Handler类，用于处理链接的超时，分别是：IdleStateHandler，ReadTimeoutHandler，WriteTimeoutHandler。其中，IdleStateHandler是最常用的一个类。我们通过示例代码来看看如何使用它。
 ```
 ChannelInitializer<SocketChannel> channelInit = new ChannelInitializer<SocketChannel>(){
         @Override
