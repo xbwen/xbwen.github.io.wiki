@@ -2,7 +2,7 @@
 
 当有大量的客户端请求连接到SocketServer时，未能立刻处理的请求将进入一个等待队列，BACKLOG就标识了该队列的最大长度，如果等待的连接请求超出了队列的最大长度，这些请求就会被拒绝。
 
-java.net.SocketServer的其中一个构造函数，提供了BACKLOG参数的设置：
+[java.net.SocketServer](http://docs.oracle.com/javase/7/docs/api/java/net/ServerSocket.html)的其中一个构造函数，提供了BACKLOG参数的设置：
 ```
 public ServerSocket(int port, int backlog) throws IOException
 ```
