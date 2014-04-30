@@ -33,7 +33,7 @@ public void channelActive(ChannelHandlerContext ctx) throws Exception {
 ```
 
 ### 1、随机算法
-使用随机算法，ZooKeeper上只需记录有哪几个Server可用即可。Server程序启动的时候，在ZooKeeper上创建一个值为null的临时节点：
+使用随机算法，ZooKeeper上只需记录有哪几个Server可用。Server程序启动的时候，在ZooKeeper上创建一个值为null的临时节点：
 ```
 zkClient.create().withMode(CreateMode.EPHEMERAL).forPath("/workers/" + myIP, null);
 ```
@@ -65,7 +65,7 @@ public class RandomBalancer implements Balancer {
 }
 ```
 ### 2、轮叫算法
-使用轮叫算法，ZooKeeper上也只需记录有哪几个Server可用即可。Server程序启动的时候，在ZooKeeper上创建一个值为null的临时节点：
+使用轮叫算法，ZooKeeper上也只需记录有哪几个Server可用。Server程序启动的时候，在ZooKeeper上创建一个值为null的临时节点：
 ```
 zkClient.create().withMode(CreateMode.EPHEMERAL).forPath("/workers/" + myIP, null);
 ```
