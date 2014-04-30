@@ -6,7 +6,7 @@
 
 （3）最少连接（Least Connection）算法。即，把新的连接请求，分配到当前连接数最少（负载最小）的服务器上。
 
-接下来，我们使用ZooKeeper来实现这几个算法。我们使用Curator作为ZooKeeper Client Library。
+接下来，我们使用ZooKeeper来实现这几个算法。我们使用Curator作为ZooKeeper Client Library，使用Netty实现和Server和BalancerServer。
 
 ### 0、Balancer和BalanceServer
 首先，定义一个Balancer接口：
@@ -16,7 +16,7 @@ public interface Balancer {
     public String select() throws Exception;
 }
 ```
-然后，用Netty构建一个BalanceServer，其中关键的代码如下：
+然后，实现一个BalanceServer，其中关键的代码如下：
 ```
 public void channelActive(ChannelHandlerContext ctx) throws Exception {
     Balancer balancer = new RandomBalancer(BalanceServer.zkClient);
