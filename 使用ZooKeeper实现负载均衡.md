@@ -90,25 +90,20 @@ public class RoundRobinBalancer implements Balancer {
         }
         
         int round = -1;
-        SharedCount count = new SharedCount(zkClient, "/round", -1);
+        SharedCount sc = new SharedCount(zkClient, "/round", -1);
+        boolean success = false;
         try {
-            count.start();
-            round = count.getCount();
-            round++;
-            if(round >= Integer.MAX_VALUE){
-                round = -1;
-            }
-            boolean success = count.trySetCount(round);
+            sc.start();
             while(!success){
-                round = count.getCount();
+                round = sc.getCount();
                 round++;
                 if(round >= Integer.MAX_VALUE){
                     round = -1;
                 }
-                success = count.trySetCount(round);
+                success = sc.trySetCount(round);
             }
         }finally{
-            CloseableUtils.closeQuietly(count);
+            CloseableUtils.closeQuietly(sc);
         }
         
         int index = round % size;
