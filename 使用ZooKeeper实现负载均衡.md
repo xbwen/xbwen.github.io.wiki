@@ -118,7 +118,7 @@ public class RoundRobinBalancer implements Balancer {
 ```
 zkClient.create().withMode(CreateMode.EPHEMERAL).forPath("/workers/" + myIP, 0);
 ```
-同时，在Server程序中，当channelActive的时候，连接数要增加1；当channelInactive的时候，连接数要减少1。
+同时，在Server程序中，当channelActive的时候，ZooKeeper记录的连接数要增加1；当channelInactive的时候，ZooKeeper记录的连接数要减少1。
 
 LeastConnectionBalancer的源代码如下：
 ```
