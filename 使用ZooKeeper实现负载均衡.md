@@ -95,7 +95,6 @@ public class RoundRobinBalancer implements Balancer {
             count.start();
             round = count.getCount();
             round++;
-            System.out.println("round:" + round);
             if(round >= Integer.MAX_VALUE){
                 round = -1;
             }
