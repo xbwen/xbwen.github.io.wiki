@@ -12,6 +12,7 @@
 首先，定义一个Balancer接口：
 ```
 public interface Balancer {
+    //返回Server的IP地址
     public String select() throws Exception;
 }
 ```
