@@ -88,6 +88,8 @@ System.out.println(end - begin);
 
 1736，	2636，	1470
 
+可以看出，写入的速度快了很多。
+
 ### 4、写操作的返回值
 
 上面的实验中，我们忽略了dao.save(foo)的返回值。实际上，BuguDao中的所有写操作，返回值都是[WriteResult](https://github.com/mongodb/mongo-java-driver/blob/master/src/main/com/mongodb/WriteResult.java)，而不是void。例如：
