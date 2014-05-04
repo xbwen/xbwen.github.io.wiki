@@ -74,7 +74,8 @@ System.out.println(end - begin);
 实验2：
 ```
 BuguDao dao = new BuguDao(Foo.class);
-dao.setWriteConcern(WriteConcern.UNACKNOWLEDGED);
+//设置WriteConcern为UNACKNOWLEDGED，而不是默认的ACKNOWLEDGED
+dao.setWriteConcern(WriteConcern.UNACKNOWLEDGED);  
 long begin = System.currentTimeMillis();
 for(int i=0; i<10000; i++){
     Foo foo = new Foo();
@@ -97,4 +98,3 @@ System.out.println(end - begin);
 public WriteResult save(T t)
 ```
 如果你使用的WriteConcern是UNACKNOWLEDGED，那么WriteResult是没有任何用处的。但如果你使用的是ACKNOWLEDGED，那么可以从WriteResult中获得写操作的结果，例如：操作是否成功，总共写了多少条数据，等等。
-
