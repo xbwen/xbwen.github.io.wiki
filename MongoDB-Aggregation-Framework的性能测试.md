@@ -18,7 +18,9 @@ public class MockEntity extends SimpleEntity {
 
 }
 ```
+
 ### 2、插入数据
+
 插入10组数据，每组1千万条：
 ```
 AdvancedDao<MockEntity> dao = new AdvancedDao<MockEntity>(MockEntity.class);
@@ -33,7 +35,9 @@ for(char c='A'; c<='J'; c++){
     }
 }
 ```
+
 ### 3、聚合统计
+
 聚合查询最后面100万条数据的平均值，看看消耗了多少时间：
 ```
 long start = System.currentTimeMillis();
@@ -55,9 +59,13 @@ long end = System.currentTimeMillis();
 System.out.println("use time: " + (end - start));
 ```
 在我的MacBookPro电脑上执行上述代码，输出的结果是：2563ms。
+
 ### 4、结论
+
 MongoDB Aggregation Framework的性能还是非常不错的，在笔记本上执行只花了2.5秒的时间，在服务器上能运行的更快，完全满足我们项目的要求。
 
 有几个地方需要注意：
+
 （1）记得建索引；
+
 （2）Aggregate的时候，记得先用match、limit、skip等缩小数据量，再进行聚合操作。
