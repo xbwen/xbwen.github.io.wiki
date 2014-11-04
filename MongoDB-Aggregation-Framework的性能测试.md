@@ -46,12 +46,12 @@ AdvancedDao<MockEntity> dao = new AdvancedDao<MockEntity>(MockEntity.class);
 DBObject match = Pipeline.match(dao.query().greaterThanEquals("name", "J-9000000"));
 DBObject g = new BasicDBObject();
 g.put("_id", null);
-g.put("total", new BasicDBObject("$avg", "$level"));
+g.put("average", new BasicDBObject("$avg", "$level"));
 DBObject group = Pipeline.group(g);
 BuguAggregation agg = dao.aggregate();
 Iterable<DBObject> results = agg.addStage(match).addStage(group).results();
 for(DBObject dbo : results){
-    System.out.println(dbo.get("total"));
+    System.out.println(dbo.get("average"));
 }
         
 long end = System.currentTimeMillis();
