@@ -2,7 +2,7 @@ Redis的Pub/Sub功能，简单易用，可以作为轻量级的MQ来使用。Red
 
 具体的性能如何？我们做个试验来测试。
 
-**测试环境：**
+### 测试环境：
 
 JDK 1.6
 
@@ -12,7 +12,7 @@ Jedis 2.7.3
 
 bugu-redis 1.2
 
-**测试方法：**
+### 测试方法：
 
 发布者：模拟10个线程，每个线程连续发送1千条消息。代码在这里：[PublisherTest](https://github.com/xbwen/bugu-redis/blob/master/src/test/java/com/bugull/redis/performance/PublisherTest.java)
 
@@ -20,7 +20,7 @@ bugu-redis 1.2
 
 根据上述代码，分别测试1万、2万、3万条消息所需要的时间，每种情况分别执行3次。
 
-**测试结果：**
+### 测试结果：
 
 1万条消息：512ms    480ms    513ms
 
