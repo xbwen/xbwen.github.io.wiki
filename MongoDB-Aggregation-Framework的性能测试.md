@@ -43,13 +43,11 @@ for(char c='A'; c<='J'; c++){
 long start = System.currentTimeMillis();
         
 AdvancedDao<MockEntity> dao = new AdvancedDao<MockEntity>(MockEntity.class);
-DBObject match = Pipeline.match(dao.query().greaterThanEquals("name", "J-9000000"));
-DBObject g = new BasicDBObject();
-g.put("_id", null);
-g.put("average", new BasicDBObject("$avg", "$level"));
-DBObject group = Pipeline.group(g);
-BuguAggregation agg = dao.aggregate();
-Iterable<DBObject> results = agg.addStage(match).addStage(group).results();
+DBObject match = dao.query().greaterThanEquals("name", "J-9000000").getCondition();
+DBObject group = new BasicDBObject();
+group.put("_id", null);
+group.put("average", new BasicDBObject("$avg", "$level"));
+Iterable<DBObject> results = dao.aggreage().match(match).group(group).results();
 for(DBObject dbo : results){
     System.out.println(dbo.get("average"));
 }
