@@ -13,12 +13,12 @@ public ServerSocket(int port) throws IOException
 如果使用Netty，可以通过如下方法设置BACKLOG参数：
 ```
 ServerBootstrap b = new ServerBootstrap();
-b.option(ChannelOption.SO_BACKLOG, 1024);
+b.option(ChannelOption.SO_BACKLOG, 10240);
 ```
 
 ### 2、Linux内核的BACKLOG
 
-通过上述方法，在应用层把BACKLOG设置成了1024，等待队列的最大长度就真的变成1024了吗？不一定，因为这还需要底层操作系统的支持。
+通过上述方法，在应用层把BACKLOG设置成了10240，等待队列的最大长度就真的变成10240了吗？不一定，因为这还需要底层操作系统的支持。
 
 Linux有一个内核参数net.core.somaxconn，代表的就是OS层面的BACKLOG值，其默认值为128。
 
