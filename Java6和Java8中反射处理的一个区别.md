@@ -80,6 +80,6 @@ array:false
 
 class [Ljava.lang.Integer;
 
-可见，对于Map\<K,V[]\>这样数据类型的反射类型处理，Java6和Java8是不一样的。至于解决办法，可以参考bugu-mongo中[相关的源代码]。(https://github.com/xbwen/bugu-mongo/blob/master/bugu-mongo-core/src/main/java/com/bugull/mongo/decoder/PropertyDecoder.java)
+可见，对于Map\<K,V[]\>这样数据类型的反射类型处理，Java6和Java8是不一样的。至于解决办法，可以参考bugu-mongo中[相关的源代码](https://github.com/xbwen/bugu-mongo/blob/master/bugu-mongo-core/src/main/java/com/bugull/mongo/decoder/PropertyDecoder.java)。
 
 注：我们直接从Java6升级到了Java8，没有使用Java7，因此不确定这个变化是在7还是8版本中发生的。
