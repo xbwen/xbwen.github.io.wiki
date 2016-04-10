@@ -1,6 +1,6 @@
 ### 1、WriteConcern
 
-当Java程序往MongoDB中写数据的时候，可以通过设置[WriteConcern](https://github.com/mongodb/mongo-java-driver/blob/master/src/main/com/mongodb/WriteConcern.java)参数，来控制写操作策略。
+当Java程序往MongoDB中写数据的时候，可以通过设置[WriteConcern](https://github.com/mongodb/mongo-java-driver/blob/master/driver-core/src/main/com/mongodb/WriteConcern.java)参数，来控制写操作策略。
 
 WriteConcern是MongoDB Java Driver提供的一个类，它提供了若干常量，其中最常用的2个如下：
 
@@ -14,7 +14,7 @@ UNACKNOWLEDGED——Java Driver把写操作请求发往MongoDB Server，然后�
 
 接下来，我们结合BuguMongo中的代码，看看WriteConcern在实际中是如何使用的。
 
-MongoDB Java Driver默认使用ACKNOWLEDGED，这个默认值是在[MongoClientOptions](https://github.com/mongodb/mongo-java-driver/blob/master/src/main/com/mongodb/MongoClientOptions.java)中定义的：
+MongoDB Java Driver默认使用ACKNOWLEDGED，这个默认值是在[MongoClientOptions](https://github.com/mongodb/mongo-java-driver/blob/master/driver/src/main/com/mongodb/MongoClientOptions.java)中定义的：
 ```
 public class MongoClientOptions {
 	…
@@ -25,7 +25,7 @@ public class MongoClientOptions {
 也就是说，MongoDB Java Driver默认所有的写操作都是需要确认再返回的。如果你要改变这个全局的配置，可以在建立BuguConnection连接的时候，赋值一个自定义的MongoClientOptions。例如：
 ```
 MongoClientOptions myOptions = MongoClientOptions.builder().writeConcern(WriteConcern.UNACKNOWLEDGED).build();
-BuguConnection conn = BuguConnection.getInstance();
+BuguConnection conn = BuguFramework.getInstance().createConnection();
 conn.setOptions(myOptions);
 conn.connect("192.168.0.100", 27017, "mydb", "username", "password");
 ```
@@ -93,7 +93,7 @@ System.out.println(end - begin);
 
 ### 4、写操作的返回值
 
-上面的实验中，我们忽略了dao.save(foo)的返回值。实际上，BuguDao中的所有写操作，返回值都是[WriteResult](https://github.com/mongodb/mongo-java-driver/blob/master/src/main/com/mongodb/WriteResult.java)，而不是void。例如：
+上面的实验中，我们忽略了dao.save(foo)的返回值。实际上，BuguDao中的所有写操作，返回值都是[WriteResult](https://github.com/mongodb/mongo-java-driver/blob/master/driver/src/main/com/mongodb/WriteResult.java)，而不是void。例如：
 ```
 public WriteResult save(T t)
 ```
