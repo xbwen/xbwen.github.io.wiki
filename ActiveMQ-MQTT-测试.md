@@ -19,7 +19,7 @@ Paho 1.0.2
 | 单线程         | 39693MS     |
 | 10个线程       | 28636MS     |
 
-**需要注意，在单连接多线程的情况下发送会报错
+**需要注意，在单连接多线程的情况下发送会报错**
 ```java
   2016-06-12 10:23:24 [ERROR]-[com.bugull.test.MqttTest] publish-MqttException: 正在进行过多的发布正在进行过多的发布 (32202)
 	at org.eclipse.paho.client.mqttv3.internal.ClientState.send(ClientState.java:436)
