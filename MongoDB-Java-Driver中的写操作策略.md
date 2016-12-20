@@ -15,7 +15,7 @@ UNACKNOWLEDGED——Java Driver把写操作请求发往MongoDB Server，然后�
 接下来，我们结合BuguMongo中的代码，看看WriteConcern在实际中是如何使用的。
 
 MongoDB Java Driver默认使用ACKNOWLEDGED，这个默认值是在[MongoClientOptions](https://github.com/mongodb/mongo-java-driver/blob/master/driver/src/main/com/mongodb/MongoClientOptions.java)中定义的：
-```
+```JAVA
 public class MongoClientOptions {
 	…
 	private WriteConcern writeConcern = WriteConcern.ACKNOWLEDGED;
@@ -23,7 +23,7 @@ public class MongoClientOptions {
 }
 ```
 也就是说，MongoDB Java Driver默认所有的写操作都是需要确认再返回的。如果你要改变这个全局的配置，可以在建立BuguConnection连接的时候，赋值一个自定义的MongoClientOptions。例如：
-```
+```JAVA
 MongoClientOptions myOptions = MongoClientOptions.builder().writeConcern(WriteConcern.UNACKNOWLEDGED).build();
 BuguConnection conn = BuguFramework.getInstance().createConnection();
 conn.setOptions(myOptions);
@@ -38,7 +38,7 @@ conn.connect("192.168.0.100", 27017, "mydb", "username", "password");
 
 我们可以进行一个比较实验，分别使用ACKNOWLEDGED和UNACKNOWLEDGED，往MongoDB中写入1万条数据，看看耗时相差多少。
 
-```
+```JAVA
 @Entity
 public class Foo extends SimpleEntity {
     
@@ -56,7 +56,7 @@ public class Foo extends SimpleEntity {
 ```
 
 实验1：
-```
+```JAVA
 BuguDao dao = new BuguDao(Foo.class);
 long begin = System.currentTimeMillis();
 for(int i=0; i<10000; i++){
@@ -72,7 +72,7 @@ System.out.println(end - begin);
 55007，	55503，	54066
 
 实验2：
-```
+```JAVA
 BuguDao dao = new BuguDao(Foo.class);
 //设置WriteConcern为UNACKNOWLEDGED，而不是默认的ACKNOWLEDGED
 dao.setWriteConcern(WriteConcern.UNACKNOWLEDGED);  
@@ -94,7 +94,7 @@ System.out.println(end - begin);
 ### 4、写操作的返回值
 
 上面的实验中，我们忽略了dao.save(foo)的返回值。实际上，BuguDao中的所有写操作，返回值都是[WriteResult](https://github.com/mongodb/mongo-java-driver/blob/master/driver/src/main/com/mongodb/WriteResult.java)，而不是void。例如：
-```
+```JAVA
 public WriteResult save(T t)
 ```
 如果你使用的WriteConcern是UNACKNOWLEDGED，那么WriteResult是没有任何用处的。但如果你使用的是ACKNOWLEDGED，那么可以从WriteResult中获得写操作的结果，例如：操作是否成功，总共写了多少条数据，等等。
