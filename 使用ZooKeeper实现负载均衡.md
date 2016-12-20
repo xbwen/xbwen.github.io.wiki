@@ -70,7 +70,7 @@ public class RandomBalancer implements Balancer {
 zkClient.create().withMode(CreateMode.EPHEMERAL).forPath("/workers/" + myIP, null);
 ```
 RoundRobinBalancer的代码如下：
-```
+```JAVA
 public class RoundRobinBalancer implements Balancer {
     
     private CuratorFramework zkClient;
