@@ -10,14 +10,14 @@
 
 ### 0、Balancer和BalanceServer
 首先，定义一个Balancer接口：
-```
+```JAVA
 public interface Balancer {
     //返回Server的IP地址
     public String select() throws Exception;
 }
 ```
 然后，实现一个BalanceServer，其中关键的代码如下：
-```
+```JAVA
 public void channelActive(ChannelHandlerContext ctx) throws Exception {
     Balancer balancer = new RandomBalancer(BalanceServer.zkClient);
     //Balancer balancer = new RoundRobinBalancer(BalanceServer.zkClient);
@@ -34,11 +34,11 @@ public void channelActive(ChannelHandlerContext ctx) throws Exception {
 
 ### 1、随机算法
 使用随机算法，ZooKeeper上只需记录有哪几个Server可用。Server程序启动的时候，在ZooKeeper上创建一个值为null的临时节点：
-```
+```JAVA
 zkClient.create().withMode(CreateMode.EPHEMERAL).forPath("/workers/" + myIP, null);
 ```
 RandomBalancer的代码如下：
-```
+```JAVA
 public class RandomBalancer implements Balancer {
     
     private CuratorFramework zkClient;
@@ -66,7 +66,7 @@ public class RandomBalancer implements Balancer {
 ```
 ### 2、轮叫算法
 使用轮叫算法，ZooKeeper上也只需记录有哪几个Server可用。Server程序启动的时候，在ZooKeeper上创建一个值为null的临时节点：
-```
+```JAVA
 zkClient.create().withMode(CreateMode.EPHEMERAL).forPath("/workers/" + myIP, null);
 ```
 RoundRobinBalancer的代码如下：
@@ -115,13 +115,13 @@ public class RoundRobinBalancer implements Balancer {
 ```
 ### 3、最少连接算法
 使用最少连接算法，ZooKeeper上需要记录下每个Server节点当前的连接数。
-```
+```JAVA
 zkClient.create().withMode(CreateMode.EPHEMERAL).forPath("/workers/" + myIP, 0);
 ```
 同时，在Server程序中，当channelActive的时候，ZooKeeper记录的连接数要增加1；当channelInactive的时候，ZooKeeper记录的连接数要减少1。
 
 LeastConnectionBalancer的源代码如下：
-```
+```JAVA
 public class LeastConnectionBalancer implements Balancer {
     
     private CuratorFramework zkClient;
