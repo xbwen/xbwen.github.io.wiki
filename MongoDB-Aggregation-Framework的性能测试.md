@@ -4,7 +4,7 @@
 
 Docuemnt数据模型如下：
 
-```
+```JAVA
 @Entity(name="mock")
 @EnsureIndex("{name:1}, {level:1}")
 public class MockEntity extends SimpleEntity {
@@ -22,7 +22,7 @@ public class MockEntity extends SimpleEntity {
 ### 2、插入数据
 
 插入10组数据，每组1千万条：
-```
+```JAVA
 AdvancedDao<MockEntity> dao = new AdvancedDao<MockEntity>(MockEntity.class);
 dao.setWriteConcern(WriteConcern.UNACKNOWLEDGED);
         
@@ -39,7 +39,7 @@ for(char c='A'; c<='J'; c++){
 ### 3、聚合统计
 
 聚合查询最后面100万条数据的平均值，看看消耗了多少时间：
-```
+```JAVA
 long start = System.currentTimeMillis();
         
 AdvancedDao<MockEntity> dao = new AdvancedDao<MockEntity>(MockEntity.class);
