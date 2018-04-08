@@ -41,7 +41,7 @@ List list2 = dao.query().is("tags", new String[]{"c", "b", "a"}).results();
 
 MongoDB中提供了专门的数组查询操作，包括：$all, $eleMatch, $size。
 
-例如，$all查询，匹配的是**“包含所有指定元素”**的记录：
+例如，$all查询，匹配的是 **“包含所有指定元素”** 的记录：
 ```JAVA
 List list = dao.query().all("tags", new String[]{"c", "b", "a"}).results();
 ```
@@ -59,7 +59,7 @@ List list = dao.query().all("tags", new String[]{"c", "b", "a"}).results();
 }
 ```
 
-同事的问题是：如何匹配**“包含，且只包含，所有指定元素”**的记录呢？拿上面的例子来说，就是只匹配["a", "b", "c"]这条记录。
+同事的问题是：如何匹配 **“包含，且只包含，所有指定元素”** 的记录呢？拿上面的例子来说，就是只匹配["a", "b", "c"]这条记录。
 
 答案很简单，就是结合$all和$size一起查询：
 ```JAVA
