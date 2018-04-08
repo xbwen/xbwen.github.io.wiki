@@ -24,6 +24,7 @@
 
 //第一个查询
 List list1 = dao.query().is("tags", new String[]{"a", "b", "c"}).results();
+
 //第二个查询
 List list2 = dao.query().is("tags", new String[]{"c", "b", "a"}).results();
 ```
