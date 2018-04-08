@@ -42,7 +42,7 @@ List list2 = dao.query().is("tags", new String[]{"c", "b", "a"}).results();
 
 MongoDB中提供了专门的数组查询操作，包括：$all, $eleMatch, $size。
 
-例如，$all查询，匹配的是 **“包含所有指定元素”** 的记录：
+其中，$all查询，匹配的是 **“包含所有指定元素”** 的记录。例如：
 ```JAVA
 List list = dao.query().all("tags", new String[]{"c", "b", "a"}).results();
 ```
