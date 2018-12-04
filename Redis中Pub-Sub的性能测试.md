@@ -2,7 +2,15 @@ Redis的Pub/Sub功能，简单易用，可以作为轻量级的MQ来使用。Red
 
 具体的性能如何？我们做个试验来测试。
 
-### 测试环境：
+### 测试方法：
+
+发布者：模拟T个线程，每个线程连续发送N条消息。
+
+订阅者：一个订阅者，接收这T*N条消息，各运行若干次，记录下所消耗的时间。
+
+### 测试环境（1）
+
+硬件：MacBook Pro笔记本电脑
 
 JDK 6
 
@@ -12,15 +20,7 @@ Jedis 2.7.3
 
 bugu-redis 1.2
 
-### 测试方法：
-
-发布者：模拟10个线程，每个线程连续发送1千条消息。代码在这里：[PublisherTest](https://github.com/xbwen/bugu-redis/blob/master/src/test/java/com/bugull/redis/performance/PublisherTest.java)
-
-订阅者：一个订阅者，接收这1万条消息，计算出所消耗的时间。代码在这里：[SubscriberTest](https://github.com/xbwen/bugu-redis/blob/master/src/test/java/com/bugull/redis/performance/SubscriberTest.java)
-
-根据上述代码，分别测试1万、2万、3万条消息所需要的时间，每种情况分别执行3次。
-
-### 测试结果：
+### 测试结果（1）：
 
 1万条消息：512ms， 480ms， 513ms
 
@@ -28,6 +28,24 @@ bugu-redis 1.2
 
 3万条消息：1076ms， 1058ms， 1027ms
 
-### 下一步
+### 测试环境（2）
 
-下一步，我们计划升级系统，在新的环境中进行测试，包括：JDK8，Redis3.0，Jedis3.0等。不出意外，性能表现会更好。
+硬件环境：4核8G Linux服务器
+
+JDK 8
+
+Redis 3.0.7
+
+Jedis 2.10.0
+
+bugu-redis 1.3
+
+### 测试结果（2）
+
+10万条消息：668ms， 670ms
+
+20万条消息：1196ms，1199ms
+
+### 结论
+
+Redis的Pub/Sub性能，确实非常好，一台普通的Linux服务器，每秒处理10万消息毫无压力。即使在笔记本电脑上，也能达到每秒3万消息。
