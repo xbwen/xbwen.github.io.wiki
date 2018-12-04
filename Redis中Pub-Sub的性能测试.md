@@ -10,7 +10,7 @@ Redis的Pub/Sub功能，简单易用，可以作为轻量级的MQ来使用。Red
 
 ### 测试环境（1）
 
-硬件：MacBook Pro笔记本电脑
+硬件环境：MacBook Pro笔记本电脑
 
 JDK 6
 
