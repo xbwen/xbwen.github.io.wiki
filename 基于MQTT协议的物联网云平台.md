@@ -3,6 +3,7 @@
 MQTT已经成为了物联网的标准协议，大部分的物联网项目，都会基于MQTT协议进行开发。
 
 常规情况下，MQTT项目的结构如下图所示：
+![](https://github.com/xbwen/xbwen.github.io/blob/master/doc/images/MQTT_Common.png)
 
 然而，某些终端设备，并不支持MQTT协议，比如透传的DTU，比如NB-IoT模块。
 
@@ -16,9 +17,11 @@ MQTT已经成为了物联网的标准协议，大部分的物联网项目，都�
 
 # 自定义TCP协议
 增加一个TCP-MQTT-Adapter，如下图：
+![](https://github.com/xbwen/xbwen.github.io/blob/master/doc/images/MQTT_TCP.png)
 
 # NB-IoT模块
 增加一个HTTP-MQTT-Adapter，如下图：
+![](https://github.com/xbwen/xbwen.github.io/blob/master/doc/images/MQTT_NB.png)
 
 # 适配器
 适配器程序，主要实现TCP和MQTT的网络转发，关键是解包和组包。适配器不进行业务功能。所有的业务功能，统一放在Msg Application中实现。
